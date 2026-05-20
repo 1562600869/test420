@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线协作文档编辑系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <h1>📝 在线协作文档</h1>
+            <div class="user-info">
+                <span>用户：</span>
+                <input type="text" id="userName" placeholder="输入用户名" maxlength="20">
+                <span class="user-color" id="userColor"></span>
+                <span class="status" id="connectionStatus">● 已连接</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <h2>文档列表</h2>
+                    <button class="btn btn-primary" id="createDocBtn">+ 新建文档</button>
+                </div>
+                <div class="document-list" id="documentList">
+                </div>
+            </aside>
+
+            <section class="editor-container" id="editorContainer">
+                <div class="welcome-view" id="welcomeView">
+                    <div class="welcome-content">
+                        <h2>欢迎使用在线协作文档编辑系统</h2>
+                        <p>基于 Operation Transformation (OT) 算法实现的实时协作编辑</p>
+                        <ul class="features">
+                            <li>✏️ 多用户实时协作编辑</li>
+                            <li>🔄 自动冲突解决</li>
+                            <li>👀 实时光标同步</li>
+                            <li>📜 版本历史与回滚</li>
+                            <li>📴 离线编辑支持</li>
+                        </ul>
+                        <p class="hint">请从左侧选择或创建一个文档开始编辑</p>
+                    </div>
+                </div>
+
+                <div class="editor-view" id="editorView" style="display: none;">
+                    <div class="editor-toolbar">
+                        <div class="doc-info">
+                            <input type="text" id="docTitle" class="doc-title-input">
+                            <span class="version-info" id="versionInfo">版本: 0</span>
+                        </div>
+                        <div class="toolbar-actions">
+                            <button class="btn" id="historyBtn">📜 历史</button>
+                            <button class="btn btn-danger" id="deleteDocBtn">🗑️ 删除</button>
+                            <button class="btn" id="backBtn">← 返回列表</button>
+                        </div>
+                    </div>
+                    <div class="editor-wrapper">
+                        <div class="editor-area" id="editorArea">
+                            <div class="cursors-layer" id="cursorsLayer"></div>
+                            <textarea id="editor" spellcheck="false"></textarea>
+                        </div>
+                        <div class="users-panel">
+                            <h3>在线用户</h3>
+                            <div id="usersList"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div class="modal" id="historyModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>文档历史</h2>
+                    <button class="close-btn" id="closeHistoryBtn">×</button>
+                </div>
+                <div class="modal-body">
+                    <div id="historyList"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="createModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>新建文档</h2>
+                    <button class="close-btn" id="closeCreateBtn">×</button>
+                </div>
+                <div class="modal-body">
+                    <label>文档名称：</label>
+                    <input type="text" id="newDocName" placeholder="请输入文档名称" maxlength="100">
+                    <button class="btn btn-primary" id="confirmCreateBtn">创建</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/ot.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
